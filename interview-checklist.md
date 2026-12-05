@@ -35,10 +35,10 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1.
-2.
+1. The architecture of module is first there is a request by a client, then it goes into the guardrails, then there is a ai agent brain which sends replies and a knowledge base which it refers from. Also there is a MCP connector for rule bases. In module 2 we have used architecture of chromadb and vector databse for RAG agent.
+2. The handbook has the set of rules. The RAG model uses the set of rules and chunks it, stores it using ChromaDB vector database. Before that it applies the chunking. The chunking we have applied is followed for the start and end of each rule. Then using cosine similarity, that is the vectors with lesser internal angle suit the best response, top K samples are selected, and provided by the agent. The agent does this by selection and also the percentage of evidence and dependence is also shown using LangSmith api key.
 3.
-4.
+4. The process is termed a throttling, in which the model continously tries but it finally fails to give the correct answer. After 3 tries it says that it cant. The reasons behind this can be the exhaution of credits or RBAC (Role Based Access) in which not all questions asks by everyone are answered in the same way by the agent. Some of them are out of organization or protected, so the responses are blocked.
 5.
 6.
 7.
