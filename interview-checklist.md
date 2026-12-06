@@ -37,9 +37,14 @@ For each question, write two or three sentences in your own words, with one real
 
 1. The architecture of module is first there is a request by a client, then it goes into the guardrails, then there is a ai agent brain which sends replies and a knowledge base which it refers from. Also there is a MCP connector for rule bases. In module 2 we have used architecture of chromadb and vector databse for RAG agent.
 2. The handbook has the set of rules. The RAG model uses the set of rules and chunks it, stores it using ChromaDB vector database. Before that it applies the chunking. The chunking we have applied is followed for the start and end of each rule. Then using cosine similarity, that is the vectors with lesser internal angle suit the best response, top K samples are selected, and provided by the agent. The agent does this by selection and also the percentage of evidence and dependence is also shown using LangSmith api key.
-3.
+3. In this module, we aded a tool for private data called getmyexpenseclaims, the architechure has a MCP server which is built with fastmcp and gives tools to ai model. The MCP runtime opens a fresh connection for each message and passes the identity in the request's field. The tool reads CSV files directly and returns filtered results. We did not add caching layer because the CSV approach is simple, stateless, and matches the existing handbook search pattern.
+
+
 4. The process is termed a throttling, in which the model continously tries but it finally fails to give the correct answer. After 3 tries it says that it cant. The reasons behind this can be the exhaution of credits or RBAC (Role Based Access) in which not all questions asks by everyone are answered in the same way by the agent. Some of them are out of organization or protected, so the responses are blocked.
-5.
-6.
+
+5.The claims tool uses stict data privacy at the architecture level. It accepts zero inputs, so the AI model has no way to specify an employee_id in the tool's arguments. If a request arrives with no asker_id in the metadata, the tool immediately raises ValueError("No asker_id in request metadata") before reading any data. This guarantees an employee can only see their own claims, regardless of how they phrase their question.
+
+6.The claims tool reads the CSV with Python's csv.DictReader, filters rows where employee_id matches the asker, converts the amount field from string to integer for financial calculations, and sorts by submitted_on descending using Python's list sort() with a lambda key function. 
+
 7.
 8.
