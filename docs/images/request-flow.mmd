@@ -1,0 +1,48 @@
+sequenceDiagram
+    participant User
+    participant UI
+    participant API
+    participant Handler
+    participant Guard
+    participant Agent
+    participant Gemini
+    participant Handbook
+    participant Tools
+    participant DB
+    
+    User->>UI: Ask question or upload receipt
+    UI->>API: POST /api/chat
+    API->>Handler: handle(message, employee)
+    
+    Handler->>Guard: Check if request should be refused
+    
+    alt Receipt Upload
+        Handler->>Agent: Extract receipt details (OCR)
+        Agent->>Gemini: Vision API call
+        Gemini-->>Agent: Extracted details
+        Handler->>DB: Create pending claim
+        Handler-->>UI: Show claim for confirmation
+    else Policy Question
+        Handler->>Guard: Check data access rules
+        Guard-->>Handler: Allowed/Refused
+        
+        alt Allowed
+            Handler->>Handbook: Search for relevant passages
+            Handbook-->>Handler: Top 5 passages with scores
+            Handler->>Agent: Answer with context
+            Agent->>Gemini: Generate answer
+            Gemini-->>Agent: Answer with citations
+            Handler-->>UI: Answer with verified citations
+        else Refused
+            Handler-->>UI: Refusal message
+        end
+    else Claim Query
+        Handler->>Agent: Run query_claims tool
+        Agent->>Tools: query_claims(employee_id)
+        Tools->>DB: SELECT claims WHERE...
+        DB-->>Tools: Claim records
+        Tools-->>Agent: Filtered results
+        Agent->>Gemini: Format response
+        Gemini-->>Agent: Natural language answer
+        Handler-->>UI: Claim status
+    end

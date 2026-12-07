@@ -1,0 +1,32 @@
+flowchart TD
+    Start([Employee uploads receipt]) --> Extract[Extract details<br/>Gemini Vision OCR]
+    Extract --> Confirm{User confirms<br/>details?}
+    
+    Confirm -->|No| Correct[User corrects]
+    Correct --> Confirm
+    
+    Confirm -->|Yes| CreateClaim[Create claim in DB<br/>status: pending]
+    CreateClaim --> CheckRules[Check finance rules<br/>FIN-001: Meal limit<br/>FIN-003: Deadline<br/>FIN-008: Duplicates]
+    
+    CheckRules --> AnyFailed{Any rule<br/>failed?}
+    
+    AnyFailed -->|Yes| ManagerReview[Status: manager_review]
+    ManagerReview --> SendLinks[Generate secure approval links<br/>HMAC-SHA256 signed]
+    SendLinks --> NotifyManager[Notify manager]
+    NotifyManager --> ManagerClick{Manager clicks<br/>Approve/Reject}
+    
+    ManagerClick -->|Approve| RecordApprove[Record decision<br/>First click wins]
+    ManagerClick -->|Reject| RecordReject[Record decision<br/>First click wins]
+    
+    AnyFailed -->|No| AutoApprove[Status: approved<br/>Rule: AUTO-001]
+    
+    RecordApprove --> Final[Final status: approved]
+    RecordReject --> Final2[Final status: rejected]
+    AutoApprove --> Final3[Final status: approved]
+    
+    style Extract fill:#e3f2fd
+    style CheckRules fill:#fff3e0
+    style ManagerReview fill:#ffebee
+    style AutoApprove fill:#e8f5e9
+    style RecordApprove fill:#e8f5e9
+    style RecordReject fill:#ffebee

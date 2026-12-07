@@ -1,0 +1,57 @@
+graph TB
+    subgraph "Frontend"
+        UI[Web UI<br/>index.html]
+    end
+    
+    subgraph "API Layer"
+        API[FastAPI Server<br/>main.py]
+        Routes["/api/chat<br/>/api/employees<br/>/approve"]
+    end
+    
+    subgraph "Core Logic"
+        Handler[Message Handler<br/>handler.py]
+        Guard[Security Guard<br/>guard.py]
+        Agent[AI Agent<br/>agent.py]
+        Receipt[Receipt Flow<br/>receipt_flow.py]
+        Approval[Approval Flow<br/>approvals.py]
+    end
+    
+    subgraph "AI & Search"
+        Gemini[Gemini 2.0 Flash<br/>gemini_client.py]
+        Handbook[Handbook Search<br/>handbook_search.py]
+        Chroma[(ChromaDB<br/>Vector Store)]
+    end
+    
+    subgraph "Data Layer"
+        ClaimsDB[(Claims Database<br/>claims.db)]
+        RuleCard[Rule Card CSV<br/>claim_decision.py]
+        Employees[Employees CSV]
+    end
+    
+    subgraph "Tools (MCP)"
+        MCPTools[query_claims<br/>get_claim_status<br/>file_expense_claim]
+    end
+    
+    UI --> API
+    API --> Handler
+    Handler --> Guard
+    Handler --> Receipt
+    Handler --> Agent
+    Agent --> Gemini
+    Agent --> MCPTools
+    MCPTools --> ClaimsDB
+    Handler --> Handbook
+    Handbook --> Chroma
+    Receipt --> RuleCard
+    Receipt --> ClaimsDB
+    Approval --> ClaimsDB
+    Guard --> Employees
+    
+    style UI fill:#e1f5ff
+    style API fill:#fff3e0
+    style Handler fill:#f3e5f5
+    style Guard fill:#ffebee
+    style Agent fill:#e8f5e9
+    style Gemini fill:#fff9c4
+    style ClaimsDB fill:#e0f2f1
+    style Chroma fill:#e0f2f1

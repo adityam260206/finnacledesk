@@ -119,3 +119,8 @@ Follow the classroom G.U.I.D.E. workflow in `.kiro/steering/`. Before you write 
 **Student said:** "Append all interview questions in human language dont make it extra bigger. I want it to be completely in  human language with some grammatical errors too"
 **Done:** Appended casual interview-style questions to requirement-verification-questions.md in natural conversational tone.
 **Decision:** Preparing for final commit with updated files.
+
+## README Creation, 2026-12-07T15:18:00Z
+**Student said:** "Create a complete readme for this project along with diagrams of mermaid, and take my approval before committing"
+**Done:** Created comprehensive README.md with 3 mermaid diagrams (architecture, request-flow, receipt-flow), generated PNG versions using mmdc, enhanced with badges, tables, visual hierarchy, and professional formatting.
+**Decision:** Approved by student; committing README with diagrams and pushing to remote.
