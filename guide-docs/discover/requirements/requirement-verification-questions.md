@@ -95,3 +95,25 @@ Based on the task description and existing code, I'm making these assumptions:
 5. **Replay mode works:** Running with `MODEL_MODE=replay` will find the correct recordings based on the case structure without any additional configuration.
 
 6. **No test file changes:** `tests/test_module6.py` is locked and already expects these exact case structures, so if the cases are defined correctly, the tests will pass.
+
+---
+
+## Interview Questions (Human Language)
+
+Hey, so i was just thinking about this project right, and wanted to ask few things about how we did the eval cases. Nothing formal just trying to understand it better you know.
+
+So like, for the receipt-normal case we added, why did we choose E012 specifically? is it because they're grade 3 or something else? Just curious.
+
+And about the replay mode thing - when we run the evals does it actually make any calls to Gemini or its just using old responses we saved earlier? Im bit confused on that part.
+
+Also i noticed both cases use "yes" for confirm field. Can we use other responses there like "yeah sure" or "ok" or it has to be exactly "yes"? 
+
+One more thing - the hidden instruction receipt goes to manager review right, but do we know what instruction was actually hidden in that receipt? Or we just testing that something suspicious is there?
+
+For the hallucination rate that shows 0%, does that mean the AI never made up any fake rules in any of the 14 cases? Thats pretty good right?
+
+Last thing, when it says the cost is $0.0090 estimate - is that what it would cost if we ran it live with actual API calls? Because on free tier its 0 right now correct?
+
+Oh and the latency numbers like 3.73s median - is that how long users have to wait when they submit receipts in real life or thats just during testing?
+
+Sorry for all the questions just want to make sure i understand everything properly before moving forward!

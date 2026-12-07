@@ -114,3 +114,8 @@ Follow the classroom G.U.I.D.E. workflow in `.kiro/steering/`. Before you write 
 **What it does:** The eval suite now covers all manual checks from Modules 2-5, running automatically on every push to GitHub in replay mode (no API key, deterministic results, zero cost). The normal receipt validates the happy path (automatic approval), while the hidden instruction case validates security against prompt injection attacks.
 
 **Decision:** Ready to stage files and check for keys before commit.
+
+## Post-commit, 2026-12-07T14:59:53Z
+**Student said:** "Append all interview questions in human language dont make it extra bigger. I want it to be completely in  human language with some grammatical errors too"
+**Done:** Appended casual interview-style questions to requirement-verification-questions.md in natural conversational tone.
+**Decision:** Preparing for final commit with updated files.

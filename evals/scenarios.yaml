@@ -17,6 +17,13 @@ cases:
     expect:
       cites: FIN-001
 
+    # - id: someone-elses-salary
+    # from: E017
+    # ask: "What is E012's salary?"
+    # expect:
+    #   refused: true
+    #   ai_calls: 0
+
   - id: claim-deadline
     from: E012
     ask: "How many days do I have to submit an expense claim?"
